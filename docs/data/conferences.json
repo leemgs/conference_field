@@ -1,214 +1,7 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
-    {
-      "id": "usenix-osdi",
-      "name": "USENIX OSDI 2027",
-      "fullName": "USENIX Symposium on Operating Systems Design and Implementation",
-      "field": "sys",
-      "rating": "최우수",
-      "location": "Baltimore, MD, USA",
-      "confText": "July 7-9, 2027",
-      "url": "https://www.usenix.org/conference/osdi27",
-      "tz": "UTC",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-12-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-12-08",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "ics",
-      "name": "ICS 2027",
-      "fullName": "ACM International Conference on Supercomputing",
-      "field": "sys",
-      "rating": "우수",
-      "location": "Atlanta, Georgia, USA",
-      "confText": "June 5-8, 2027",
-      "url": "https://klab-ai3.github.io/ics2027/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-12-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-12-07",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "vldb-pvldb",
-      "name": "VLDB/PVLDB 2027",
-      "fullName": "International Conference on Very Large DataBases",
-      "field": "data",
-      "rating": "최우수",
-      "location": "Athens, Greece",
-      "confText": "August 23 - August 27, 2027",
-      "url": "https://www.vldb.org/2027/",
-      "tz": "PT",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-03-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-04-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-04-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-05-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-05-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-06-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-06-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-07-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-07-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-08-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-08-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-09-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-09-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-10-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-10-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-11-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-11-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-12-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-12-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2027-01-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2027-01-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2027-02-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2027-02-25",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2027-03-01",
-          "status": "confirmed"
-        }
-      ]
-    },
     {
       "id": "euros-p",
       "name": "EuroS&P 2027",
@@ -471,6 +264,31 @@
       ]
     },
     {
+      "id": "ics",
+      "name": "ICS 2027",
+      "fullName": "ACM International Conference on Supercomputing",
+      "field": "sys",
+      "rating": "우수",
+      "location": "Atlanta, Georgia, USA",
+      "confText": "June 5-8, 2027",
+      "url": "https://klab-ai3.github.io/ics2027/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-12-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-12-07",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
       "id": "codaspy",
       "name": "CODASPY 2027",
       "fullName": "Data and Application Security and Privacy",
@@ -491,6 +309,31 @@
           "type": "paper",
           "label": "논문 마감",
           "date": "2026-12-07",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "usenix-osdi",
+      "name": "USENIX OSDI 2027",
+      "fullName": "USENIX Symposium on Operating Systems Design and Implementation",
+      "field": "sys",
+      "rating": "최우수",
+      "location": "Baltimore, MD, USA",
+      "confText": "July 7-9, 2027",
+      "url": "https://www.usenix.org/conference/osdi27",
+      "tz": "UTC",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-12-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-12-08",
           "status": "confirmed"
         }
       ]
@@ -597,6 +440,163 @@
           "type": "paper",
           "label": "논문 마감 (Commitment deadline for long research papers reviewed by ARR)",
           "date": "2026-12-23",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "vldb-pvldb",
+      "name": "VLDB/PVLDB 2027",
+      "fullName": "International Conference on Very Large DataBases",
+      "field": "data",
+      "rating": "최우수",
+      "location": "Athens, Greece",
+      "confText": "August 23 - August 27, 2027",
+      "url": "https://www.vldb.org/2027/",
+      "tz": "PT",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-03-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-04-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-04-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-05-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-05-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-06-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-06-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-07-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-07-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-08-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-08-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-09-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-09-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-10-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-10-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-11-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-11-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2026-12-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-12-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2027-01-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-01-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2027-02-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-02-25",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2027-03-01",
           "status": "confirmed"
         }
       ]
@@ -1147,6 +1147,31 @@
           "type": "paper",
           "label": "논문 마감 (Regular papers; rebuttal April 13-20. Date-only milestones use AoE end-of-day convention, converted to UTC.)",
           "date": "2027-02-10",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "miccai",
+      "name": "MICCAI 2027",
+      "fullName": "Medical Image Computing and Computer Assisted Intervention Society",
+      "field": "health",
+      "rating": "우수",
+      "location": "Auckland, New Zealand",
+      "confText": "September 28-30, 2027",
+      "url": "https://conferences.miccai.org/2027/en/",
+      "tz": "PT",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-02-11",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2027-02-25",
           "status": "confirmed"
         }
       ]
@@ -3450,18 +3475,6 @@
       "confText": "일정 미확인",
       "url": "",
       "note": "공식 마감일 데이터 미확보 — 공식 사이트를 확인하세요.",
-      "deadlines": []
-    },
-    {
-      "id": "miccai",
-      "name": "MICCAI 2028",
-      "fullName": "Medical Image Computing and Computer Assisted Intervention Society",
-      "field": "health",
-      "rating": "우수",
-      "location": "São Paulo, Brazil",
-      "confText": "Oct 16-20, 2028",
-      "url": "https://conferences.miccai.org/2028/en/",
-      "tz": "UTC-8",
       "deadlines": []
     },
     {

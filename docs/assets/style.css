@@ -1022,3 +1022,13 @@ a { color: var(--accent); }
   .header-actions { align-items: flex-start; }
   .dday { min-width: 54px; font-size: 0.95rem; }
 }
+
+/* 접속 코드 게이트 */
+html[data-locked] body > *:not(#access-gate) { visibility: hidden; }
+#access-gate { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center;
+  justify-content: center; background: Canvas; color: CanvasText; visibility: visible; }
+#access-gate .gate-box { display: flex; flex-direction: column; gap: .75rem; width: min(90vw, 340px);
+  padding: 1.5rem; border: 1px solid GrayText; border-radius: 12px; }
+#access-gate h2, #access-gate p { margin: 0; }
+#access-gate input, #access-gate button { padding: .6rem .8rem; font-size: 1rem; border-radius: 8px; }
+#access-gate .gate-err { color: #d33; font-size: .9rem; }
