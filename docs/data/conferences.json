@@ -596,6 +596,43 @@
       ]
     },
     {
+      "id": "ccs",
+      "name": "CCS 2027",
+      "fullName": "ACM Symposium on Computer and Communications Security",
+      "field": "sec",
+      "rating": "최우수",
+      "location": "Atlanta, USA",
+      "confText": "October 11-15, 2027",
+      "url": "https://www.sigsac.org/ccs/CCS2027/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-01-11",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Cycle 1)",
+          "date": "2027-01-15",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-04-12",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Cycle 2)",
+          "date": "2027-04-19",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
       "id": "dis",
       "name": "DIS 2027",
       "fullName": "Designing Interactive Systems",
@@ -3124,18 +3161,6 @@
       "confText": "일정 미확인",
       "url": "",
       "note": "공식 마감일 데이터 미확보 — 공식 사이트를 확인하세요.",
-      "deadlines": []
-    },
-    {
-      "id": "ccs",
-      "name": "CCS 2027",
-      "fullName": "ACM Symposium on Computer and Communications Security",
-      "field": "sec",
-      "rating": "최우수",
-      "location": "Atlanta, USA",
-      "confText": "October 11-15, 2027",
-      "url": "https://www.sigsac.org/ccs/CCS2027/",
-      "tz": "AoE",
       "deadlines": []
     },
     {
