@@ -1,162 +1,7 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
-    {
-      "id": "pods",
-      "name": "PODS 2027",
-      "fullName": "Symposium on Principles of Database",
-      "field": "data",
-      "rating": "우수",
-      "location": "Huntington Beach, California, USA",
-      "confText": "June 13-18, 2027",
-      "url": "https://2027.sigmod.org/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-05-23",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (First Submission Cycle)",
-          "date": "2026-05-30",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-12-03",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (Second Submission Cycle)",
-          "date": "2026-12-10",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "middleware",
-      "name": "MIDDLEWARE 2027",
-      "fullName": "ACM/IFIP/USENIX International Middleware Conference",
-      "field": "sys",
-      "rating": "우수",
-      "location": "Kyoto, Japan",
-      "confText": "December 13-17, 2027",
-      "url": "https://middleware-conf.github.io/2027/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-11-27",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (Winter cycle)",
-          "date": "2026-12-04",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2027-05-28",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (Summer cycle)",
-          "date": "2027-06-04",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "mobisys",
-      "name": "MobiSys 2027",
-      "fullName": "International Conference on Mobile Systems, Applications, and Services",
-      "field": "net",
-      "rating": "최우수",
-      "location": "Ho Chi Minh City, Vietnam",
-      "confText": "June 21-25, 2027",
-      "url": "https://www.sigmobile.org/mobisys/2027/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-11-27",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (Acceptance is conditional on shepherding. March 6 is date-only; clock and time zone are repository defaults.)",
-          "date": "2026-12-04",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "conext",
-      "name": "CoNEXT 2027",
-      "fullName": "Conference on Emerging Network Experiment and Technology",
-      "field": "net",
-      "rating": "우수",
-      "location": "Rio de Janeiro, Brazil",
-      "confText": "December 6-9, 2027 (To be confirmed)",
-      "url": "https://conferences.sigcomm.org/co-next/2027/#!/home",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-11-27",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (December Cycle)",
-          "date": "2026-12-04",
-          "status": "confirmed"
-        },
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2027-05-28",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (June Cycle)",
-          "date": "2027-06-04",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "rss",
-      "name": "RSS 2027",
-      "fullName": "Robotics: Science and Systems Conference",
-      "field": "hw",
-      "rating": "최우수",
-      "location": "Athens, Greece",
-      "confText": "July 6-11, 2027",
-      "url": "https://roboticsconference.org/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "Stage 1: initial 6-page extended abstract submission",
-          "date": "2026-12-04",
-          "status": "confirmed"
-        }
-      ]
-    },
     {
       "id": "isca",
       "name": "ISCA 2027",
@@ -265,6 +110,43 @@
           "type": "paper",
           "label": "논문 마감",
           "date": "2026-12-08",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "pods",
+      "name": "PODS 2027",
+      "fullName": "Symposium on Principles of Database",
+      "field": "data",
+      "rating": "우수",
+      "location": "Huntington Beach, California, USA",
+      "confText": "June 13-18, 2027",
+      "url": "https://2027.sigmod.org/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-05-23",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (First Submission Cycle)",
+          "date": "2026-05-30",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-12-03",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Second Submission Cycle)",
+          "date": "2026-12-10",
           "status": "confirmed"
         }
       ]
@@ -1845,6 +1727,80 @@
       ]
     },
     {
+      "id": "middleware",
+      "name": "MIDDLEWARE 2027",
+      "fullName": "ACM/IFIP/USENIX International Middleware Conference",
+      "field": "sys",
+      "rating": "우수",
+      "location": "Kyoto, Japan",
+      "confText": "December 13-17, 2027",
+      "url": "https://middleware-conf.github.io/2027/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-11-27",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Winter cycle)",
+          "date": "2026-12-04",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-05-28",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Summer cycle)",
+          "date": "2027-06-04",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "conext",
+      "name": "CoNEXT 2027",
+      "fullName": "Conference on Emerging Network Experiment and Technology",
+      "field": "net",
+      "rating": "우수",
+      "location": "Rio de Janeiro, Brazil",
+      "confText": "December 6-9, 2027 (To be confirmed)",
+      "url": "https://conferences.sigcomm.org/co-next/2027/#!/home",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-11-27",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (December Cycle)",
+          "date": "2026-12-04",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-05-28",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (June Cycle)",
+          "date": "2027-06-04",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
       "id": "corl",
       "name": "CoRL 2027",
       "fullName": "Conference on Robot Learning",
@@ -3018,6 +2974,44 @@
           "type": "paper",
           "label": "논문 마감 (예상)",
           "date": "2027-12-02",
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "mobisys",
+      "name": "MobiSys 2028",
+      "fullName": "International Conference on Mobile Systems, Applications, and Services",
+      "field": "net",
+      "rating": "최우수",
+      "location": "미정",
+      "confText": "2028년 (예정)",
+      "url": "https://www.sigmobile.org/mobisys/2027/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "paper",
+          "label": "논문 마감 (예상)",
+          "date": "2027-12-04",
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "rss",
+      "name": "RSS 2028",
+      "fullName": "Robotics: Science and Systems Conference",
+      "field": "hw",
+      "rating": "최우수",
+      "location": "미정",
+      "confText": "2028년 (예정)",
+      "url": "https://roboticsconference.org/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "paper",
+          "label": "논문 마감 (예상)",
+          "date": "2027-12-04",
           "status": "estimated"
         }
       ]
