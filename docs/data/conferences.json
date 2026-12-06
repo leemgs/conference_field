@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
     {
@@ -1191,6 +1191,31 @@
           "type": "paper",
           "label": "논문 마감 (Paper submission deadline: March 1, 2027; exact cutoff time and timezone not specified on the official IEEE RAS event page)",
           "date": "2027-03-01",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "usenix-fast",
+      "name": "USENIX FAST 2028",
+      "fullName": "USENIX Conference on File and Storage Technologies",
+      "field": "sys",
+      "rating": "우수",
+      "location": "Seattle, WA, USA",
+      "confText": "February 28-March 1, 2028",
+      "url": "https://www.usenix.org/conference/fast28",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "paper",
+          "label": "논문 마감 (Spring deadline; USENIX preliminary CFP)",
+          "date": "2027-03-16",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Fall deadline; USENIX preliminary CFP)",
+          "date": "2027-09-07",
           "status": "confirmed"
         }
       ]
@@ -3596,18 +3621,6 @@
       "confText": "일정 미확인",
       "url": "",
       "note": "공식 마감일 데이터 미확보 — 공식 사이트를 확인하세요.",
-      "deadlines": []
-    },
-    {
-      "id": "usenix-fast",
-      "name": "USENIX FAST 2028",
-      "fullName": "USENIX Conference on File and Storage Technologies",
-      "field": "sys",
-      "rating": "우수",
-      "location": "Seattle, WA, USA",
-      "confText": "February 28-March 1, 2028",
-      "url": "https://www.usenix.org/conference/fast28",
-      "tz": "AoE",
       "deadlines": []
     },
     {
