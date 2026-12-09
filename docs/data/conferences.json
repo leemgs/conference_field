@@ -1,32 +1,7 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
-    {
-      "id": "usenix-osdi",
-      "name": "USENIX OSDI 2027",
-      "fullName": "USENIX Symposium on Operating Systems Design and Implementation",
-      "field": "sys",
-      "rating": "최우수",
-      "location": "Baltimore, MD, USA",
-      "confText": "July 7-9, 2027",
-      "url": "https://www.usenix.org/conference/osdi27",
-      "tz": "UTC",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-12-01",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-12-08",
-          "status": "confirmed"
-        }
-      ]
-    },
     {
       "id": "pods",
       "name": "PODS 2027",
@@ -3062,6 +3037,25 @@
           "type": "paper",
           "label": "논문 마감 (예상)",
           "date": "2027-12-07",
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "usenix-osdi",
+      "name": "USENIX OSDI 2028",
+      "fullName": "USENIX Symposium on Operating Systems Design and Implementation",
+      "field": "sys",
+      "rating": "최우수",
+      "location": "미정",
+      "confText": "2028년 (예정)",
+      "url": "https://www.usenix.org/conference/osdi27",
+      "tz": "UTC",
+      "deadlines": [
+        {
+          "type": "paper",
+          "label": "논문 마감 (예상)",
+          "date": "2027-12-08",
           "status": "estimated"
         }
       ]
