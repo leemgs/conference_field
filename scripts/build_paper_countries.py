@@ -40,6 +40,10 @@ PAUSE_SEC_DEFAULT = 1.0
 def api_get(path: str, params: dict, mailto: str) -> dict:
     q = dict(params)
     q["mailto"] = mailto
+    # 2페이지 이후 cursor 페이징에는 무료 API 키가 필요하다 (환경변수 OPENALEX_API_KEY).
+    api_key = os.environ.get("OPENALEX_API_KEY")
+    if api_key:
+        q["api_key"] = api_key
     url = f"{API}{path}?{urllib.parse.urlencode(q)}"
     req = urllib.request.Request(url, headers={"User-Agent": "conference-dashboard/1.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -113,6 +117,10 @@ def main() -> None:
               "(OpenAlex polite pool 정책, 개인 이메일을 소스에 하드코딩하지 않기 위함).",
               file=sys.stderr)
         sys.exit(1)
+
+    if not os.environ.get("OPENALEX_API_KEY"):
+        print("경고: OPENALEX_API_KEY 미설정 — 연 200편 초과 학회는 401로 실패할 수 있습니다.",
+              file=sys.stderr)
 
     stats = json.loads(STATS_PATH.read_text(encoding="utf-8"))
     countries_doc = json.loads(COUNTRIES_PATH.read_text(encoding="utf-8")) if COUNTRIES_PATH.exists() else {

@@ -54,6 +54,8 @@ jobs:
         continue-on-error: true
         env:
           # OpenAlex polite pool 연락처. 시크릿이 있으면 사용, 없으면 noreply 로 폴백.
+          # cursor 페이징용 무료 API 키 (저장소 Secrets 의 OPENALEX_API_KEY)
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO || format('{0}@users.noreply.github.com', github.repository_owner) }}
         run: python3 scripts/build_paper_countries.py --mailto "$OPENALEX_MAILTO"
 
