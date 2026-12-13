@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
     {
@@ -1053,6 +1053,31 @@
       ]
     },
     {
+      "id": "vast",
+      "name": "VAST 2027",
+      "fullName": "IEEE Symposium on Visual Analytics Science and Technology",
+      "field": "hci",
+      "rating": "우수",
+      "location": "Chicago, Illinois, USA",
+      "confText": "November 7-12, 2027",
+      "url": "https://ieeevis.org/year/2027/welcome/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-03-21",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2027-03-31",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
       "id": "sc",
       "name": "SC 2027",
       "fullName": "ACM/IEEE International Conference for High Performance Computing, Networking, Storage and Analysis",
@@ -1174,25 +1199,6 @@
           "label": "논문 마감",
           "date": "2027-04-07",
           "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "vast",
-      "name": "VAST 2027",
-      "fullName": "IEEE Symposium on Visual Analytics Science and Technology",
-      "field": "hci",
-      "rating": "우수",
-      "location": "미정",
-      "confText": "2027년 (예정)",
-      "url": "https://ieeevis.org/year/2026/welcome",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "paper",
-          "label": "논문 마감 (예상)",
-          "date": "2027-03-31",
-          "status": "estimated"
         }
       ]
     },
