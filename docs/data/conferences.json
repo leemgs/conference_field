@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
     {
@@ -342,6 +342,31 @@
           "type": "paper",
           "label": "논문 마감",
           "date": "2027-01-13",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "esorics",
+      "name": "ESORICS 2027",
+      "fullName": "European Symposium on Research in Computer Security",
+      "field": "sec",
+      "rating": "우수",
+      "location": "Vienna, Austria",
+      "confText": "September 13-15, 2027",
+      "url": "https://www.esorics2027.org/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "paper",
+          "label": "논문 마감 (Winter)",
+          "date": "2027-01-08",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Spring)",
+          "date": "2027-04-20",
           "status": "confirmed"
         }
       ]
@@ -1388,25 +1413,6 @@
           "type": "paper",
           "label": "논문 마감 (예상)",
           "date": "2027-04-17",
-          "status": "estimated"
-        }
-      ]
-    },
-    {
-      "id": "esorics",
-      "name": "ESORICS 2027",
-      "fullName": "European Symposium on Research in Computer Security",
-      "field": "sec",
-      "rating": "우수",
-      "location": "미정",
-      "confText": "2027년 (예정)",
-      "url": "https://sites.google.com/di.uniroma1.it/esorics2026/home",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "paper",
-          "label": "논문 마감 (예상)",
-          "date": "2027-04-21",
           "status": "estimated"
         }
       ]
