@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
     {
@@ -1669,6 +1669,43 @@
       ]
     },
     {
+      "id": "pods",
+      "name": "PODS 2028",
+      "fullName": "Symposium on Principles of Database",
+      "field": "data",
+      "rating": "우수",
+      "location": "Seoul, South Korea",
+      "confText": "June 17-23, 2028",
+      "url": "https://2028.sigmod.org/calls/pods-research/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-05-26",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (First Submission Cycle)",
+          "date": "2027-06-02",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-12-01",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Second Submission Cycle)",
+          "date": "2027-12-08",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
       "id": "acsac",
       "name": "ACSAC 2027",
       "fullName": "Annual Computer Security Applications Conference",
@@ -3030,25 +3067,6 @@
           "type": "paper",
           "label": "논문 마감 (예상)",
           "date": "2027-12-08",
-          "status": "estimated"
-        }
-      ]
-    },
-    {
-      "id": "pods",
-      "name": "PODS 2028",
-      "fullName": "Symposium on Principles of Database",
-      "field": "data",
-      "rating": "우수",
-      "location": "미정",
-      "confText": "2028년 (예정)",
-      "url": "https://2027.sigmod.org/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "paper",
-          "label": "논문 마감 (예상)",
-          "date": "2027-12-10",
           "status": "estimated"
         }
       ]
