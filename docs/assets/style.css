@@ -1032,3 +1032,95 @@ html[data-locked] body > *:not(#access-gate) { visibility: hidden; }
 #access-gate h2, #access-gate p { margin: 0; }
 #access-gate input, #access-gate button { padding: .6rem .8rem; font-size: 1rem; border-radius: 8px; }
 #access-gate .gate-err { color: #d33; font-size: .9rem; }
+
+/* ── 2026-12 개선: hidden 우선, 관심 학회(★), CSV 내려받기, 저널 정렬/AI Expert 검색 ── */
+[hidden] { display: none !important; }
+
+.chip.chip-quiet {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: color 0.15s, border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.fav-btn:hover {
+  color: #d98a00;
+  border-color: #d98a00;
+  transform: scale(1.06);
+}
+.fav-btn.is-fav {
+  color: #d98a00;
+  border-color: #d98a00;
+  background: rgba(240, 140, 0, 0.12);
+}
+.modal-actions .fav-btn {
+  width: auto;
+  padding: 0 13px;
+  gap: 4px;
+  font-weight: 600;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+.deadline-info .conf-name .fav-btn,
+.conference-info-title .fav-btn {
+  margin-left: 4px;
+}
+
+.board-btn {
+  padding: 6px 13px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.board-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.journal-filters input[type="search"] {
+  margin-left: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  min-width: 220px;
+}
+
+@media (max-width: 640px) {
+  .journal-filters input[type="search"] {
+    margin-left: 0;
+    min-width: 0;
+    width: 100%;
+  }
+  .journal-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 140px;
+  }
+  .fav-btn { width: 34px; height: 34px; }
+}

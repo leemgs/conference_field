@@ -57,6 +57,7 @@
   }
 
   const BOARD_PAGE_SIZES = [5, 10, 15, 30, 50, 70, 100];
+  const FAV_KEY = "conf-favorites-v1";
 
   function savedPageSize() {
     try {
@@ -65,6 +66,39 @@
     } catch (_) {
       return 15;
     }
+  }
+
+  function loadFavorites() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      return new Set(Array.isArray(raw) ? raw.map(String) : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify([...state.favorites]));
+    } catch (_) { /* 저장소가 막힌 환경에서는 이번 화면에서만 유지 */ }
+  }
+
+  function csvCell(value) {
+    return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
+  }
+
+  function downloadCsv(filename, header, rows) {
+    const csv = "\uFEFF" + [header.map(csvCell).join(",")]
+      .concat(rows.map((r) => r.map(csvCell).join(","))).join("\r\n") + "\r\n";
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   const state = {
@@ -92,6 +126,10 @@
     journalYear: "2026-h2",
     aiExpert: [], // AI Expert 대상 학회 연도별 목록
     aiExpertYear: "2026-h2",
+    aiQuery: "", // AI Expert 뷰 자체 검색어
+    favOnly: false, // 관심 학회만 보기
+    favorites: loadFavorites(), // 관심 학회 id 집합 (localStorage)
+    journalSort: "sjr", // 저널 정렬 (sjr | title | field)
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -166,6 +204,62 @@
     if (state.data) $("#updated-at").textContent = t("header.updated", { date: state.data.updated });
   }
 
+  // ── 관심 학회(즐겨찾기) ───────────────────
+  function isFavorite(id) {
+    return state.favorites.has(id);
+  }
+
+  function favButtonHtml(conf) {
+    const on = isFavorite(conf.id);
+    const label = escapeHtml(t("fav.toggle"));
+    return `<button type="button" class="fav-btn${on ? " is-fav" : ""}" data-fav-id="${escapeHtml(conf.id)}" aria-pressed="${on ? "true" : "false"}" aria-label="${label}" title="${label}">${on ? "★" : "☆"}</button>`;
+  }
+
+  function bindFavButtons(root) {
+    (root || document).querySelectorAll(".fav-btn").forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFavorite(btn.dataset.favId);
+      });
+    });
+  }
+
+  function toggleFavorite(id) {
+    if (!id) return;
+    if (state.favorites.has(id)) state.favorites.delete(id);
+    else state.favorites.add(id);
+    saveFavorites();
+    updateFavUi();
+    render();
+    if (!$("#modal").hidden && modalConf) syncModalFav(modalConf);
+  }
+
+  function syncModalFav(conf) {
+    const btn = document.querySelector("#modal-body .fav-btn");
+    if (!btn) return;
+    const on = isFavorite(conf.id);
+    btn.textContent = on ? "★" : "☆";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.classList.toggle("is-fav", on);
+  }
+
+  function updateFavUi() {
+    const favOnly = $("#fav-only");
+    if (!favOnly) return;
+    const label = $("#fav-label");
+    if (label) label.textContent = t("fav.label");
+    favOnly.textContent = `${t("fav.only")} (${state.favorites.size})`;
+    favOnly.classList.toggle("active", state.favOnly);
+    favOnly.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+    const clear = $("#fav-clear");
+    if (clear) {
+      clear.textContent = t("fav.clear");
+      clear.hidden = state.favorites.size === 0;
+    }
+  }
+
   function flatten(confs) {
     const out = [];
     confs.forEach((conf) => {
@@ -238,6 +332,7 @@
     return state.events.filter((ev) => {
       if (state.field !== "all" && ev.conf.field !== state.field) return false;
       if (state.status !== "all" && ev.dl.status !== state.status) return false;
+      if (state.favOnly && !isFavorite(ev.conf.id)) return false;
       if (!matchesSearch(ev.conf)) return false;
       return true;
     });
@@ -284,6 +379,54 @@
       setActive("#status-filter .chip", btn);
       render();
     });
+
+    const favOnly = $("#fav-only");
+    if (favOnly) {
+      favOnly.addEventListener("click", () => {
+        state.favOnly = !state.favOnly;
+        state.page = 1;
+        updateFavUi();
+        render();
+      });
+    }
+    const favClear = $("#fav-clear");
+    if (favClear) {
+      favClear.addEventListener("click", () => {
+        state.favorites.clear();
+        state.favOnly = false;
+        saveFavorites();
+        updateFavUi();
+        render();
+      });
+    }
+
+    const aiSearch = $("#ai-search");
+    if (aiSearch) {
+      aiSearch.addEventListener("input", () => {
+        state.aiQuery = aiSearch.value.trim().toLocaleLowerCase();
+        if (state.view === "aiexpert") renderAiExpert();
+      });
+    }
+
+    const boardCsv = $("#board-csv");
+    if (boardCsv) {
+      boardCsv.addEventListener("click", () => {
+        if (!lastBoardRows || !lastBoardRows.length) {
+          const empty = $("#empty-msg");
+          if (empty) { empty.hidden = false; empty.textContent = t("board.exportEmpty"); }
+          return;
+        }
+        downloadCsv("conference_field-" + state.conferenceYear + ".csv",
+          [t("board.no"), t("board.cat"), t("board.subcat"), t("board.abbr"), t("board.name"), t("board.rating"), t("board.note")],
+          lastBoardRows);
+        const empty = $("#empty-msg");
+        if (empty) {
+          empty.hidden = false;
+          empty.textContent = t("board.exported", { n: lastBoardRows.length });
+          setTimeout(() => { empty.hidden = true; empty.textContent = t("empty.default"); }, 3500);
+        }
+      });
+    }
 
     const pageSize = $("#page-size");
     pageSize.value = String(state.pageSize);
@@ -358,8 +501,11 @@
       renderWeekdayHeader();
       renderUpdatedAt();
       refreshYearSelectors();
+      updateFavUi();
       render();
     });
+
+    updateFavUi();
   }
 
   function setActive(selector, activeBtn) {
@@ -387,6 +533,8 @@
     $("#journal-view").hidden = !isJournal;
     $("#aiexpert-view").hidden = !isAi;
     $("#status-filter").closest(".control-row").hidden = isJournal || state.view === "list";
+    const favRow = $("#favorites-row");
+    if (favRow) favRow.hidden = isJournal || state.view === "list" || isAi;
     $("#field-filter").closest(".control-row").hidden = isJournal;
     document.querySelector(".controls").classList.toggle("dash-mode", isDash);
     document.querySelector(".controls").classList.toggle("cal-mode", isCal && !isSearch);
@@ -463,11 +611,20 @@
       (rating === "all" || j.rating === rating) &&
       (!state.query || j.title.toLocaleLowerCase().includes(state.query))
     );
-    $("#journal-count").textContent = t("unit.journalsCount", { n: rows.length });
-    $("#journal-body").innerHTML = rows.map((j) => `<tr>
+    const sortSel = $("#journal-sort");
+    if (sortSel) state.journalSort = sortSel.value || "sjr";
+    const sorted = rows.slice().sort((a, b) => {
+      if (state.journalSort === "title") return String(a.title).localeCompare(String(b.title));
+      if (state.journalSort === "field") return String(a.field).localeCompare(String(b.field)) || String(a.title).localeCompare(String(b.title));
+      const sa = a.sjr == null || Number.isNaN(Number(a.sjr)) ? -1 : Number(a.sjr);
+      const sb = b.sjr == null || Number.isNaN(Number(b.sjr)) ? -1 : Number(b.sjr);
+      return sb - sa;
+    });
+    $("#journal-count").textContent = t("unit.journalsCount", { n: sorted.length });
+    $("#journal-body").innerHTML = sorted.length ? sorted.map((j) => `<tr>
       <td>${escapeHtml(j.field)}</td><td><span class="rating-badge ${j.rating === "최우수" ? "rating-top" : "rating-good"}">${escapeHtml(t(j.rating === "최우수" ? "rating.top" : "rating.good"))}</span></td>
       <td class="journal-title">${escapeHtml(j.title)}</td><td>${j.sjr == null ? "—" : Number(j.sjr).toFixed(2)}</td>
-    </tr>`).join("");
+    </tr>`).join("") : `<tr><td colspan="4" class="empty">${escapeHtml(t("journal.empty"))}</td></tr>`;
   }
 
   // ── AI Expert 대상 학회 ───────────────────────
@@ -548,13 +705,19 @@
     const version = state.aiExpert.find((v) => v.key === state.aiExpertYear) || state.aiExpert[0];
     const wrap = $("#ai-summary");
     if (!version) { wrap.innerHTML = ""; return; }
-    const targets = version.conferences || [];
+    const allTargets = version.conferences || [];
+    const q = state.aiQuery;
+    const targets = q
+      ? allTargets.filter((tc) => `${tc.name} ${tc.fullName || ""}`.toLocaleLowerCase().includes(q))
+      : allTargets;
     const confMap = new Map((state.data.conferences || []).map((c) => [c.id, c]));
     const listed = aiListedAbbrevs(version.key);
     const yearLabel = version.label;
 
     $("#ai-version-note").textContent = `${t("ai.sub")} · ${verLabel(yearLabel)}`;
-    $("#ai-count").textContent = t("unit.confCount", { n: targets.length });
+    $("#ai-count").textContent = q
+      ? t("unit.confCount", { n: targets.length }) + ` / ${allTargets.length}`
+      : t("unit.confCount", { n: targets.length });
 
     // 컨퍼런스 리스트 등재 / 미등재 분류
     const inList = [], outList = [];
@@ -569,6 +732,9 @@
     // 대상 학회 목록 테이블
     const body = $("#ai-list-body");
     body.innerHTML = "";
+    if (targets.length === 0) {
+      body.innerHTML = `<tr><td colspan="5" class="empty">${escapeHtml(t("ai.searchEmpty"))}</td></tr>`;
+    }
     targets.forEach((tc, i) => {
       const conf = confMap.get(tc.id);
       const isIn = aiTargetAliases(tc).some((a) => listed.has(a));
@@ -654,6 +820,7 @@
   function renderSearchResults() {
     const results = (state.data.conferences || []).filter((conf) => {
       if (state.field !== "all" && conf.field !== state.field) return false;
+      if (state.favOnly && !isFavorite(conf.id)) return false;
       return matchesSearch(conf);
     });
     const wrap = $("#search-results");
@@ -661,27 +828,28 @@
     $("#search-heading").textContent = t("search.heading.count", { n: results.length });
 
     if (results.length === 0) {
-      wrap.innerHTML = `<p class="empty">${t("search.empty")}</p>`;
+      wrap.innerHTML = `<p class="empty">${t(state.favOnly ? "fav.empty" : "search.empty")}</p>`;
       return;
     }
     results.forEach((conf) => wrap.appendChild(conferenceInfoCard(conf)));
   }
 
   function conferenceInfoCard(conf) {
-    const meta = FIELD_META[conf.field];
+    const meta = FIELD_META[conf.field] || FIELD_META.etc;
     const label = fieldLabel(conf.field);
     const el = document.createElement("article");
     el.className = "conference-info-card";
     el.style.borderTopColor = meta.hex;
     el.innerHTML = `
       <div class="conference-info-title">
-        <h3>${conf.name}</h3>
-        <span class="badge badge-field" style="background:${meta.hex}">${label}</span>
+        <h3>${escapeHtml(conf.name)}</h3>
+        <span class="badge badge-field" style="background:${meta.hex}">${escapeHtml(label)}</span>
         ${ratingBadge(conf)}
+        ${favButtonHtml(conf)}
       </div>
       <dl>
-        <div><dt>${t("card.fullNameLabel")}</dt><dd>${conf.fullName}</dd></div>
-        <div><dt>${t("field.label")}</dt><dd>${label}</dd></div>
+        <div><dt>${t("card.fullNameLabel")}</dt><dd>${escapeHtml(conf.fullName)}</dd></div>
+        <div><dt>${t("field.label")}</dt><dd>${escapeHtml(label)}</dd></div>
         <div><dt>${t("card.ratingLabel")}</dt><dd>${conf.rating ? t(conf.rating === "최우수" ? "rating.top" : "rating.good") : t("rating.none")}</dd></div>
       </dl>
       <div class="conference-info-actions">
@@ -690,6 +858,7 @@
       </div>`;
     el.querySelector(".details-btn").addEventListener("click", () => openModal(conf));
     el.querySelector(".web-search-btn").addEventListener("click", () => openWebSearch(conf));
+    bindFavButtons(el);
     return el;
   }
 
@@ -755,7 +924,7 @@
   }
 
   function pill(ev) {
-    const meta = FIELD_META[ev.conf.field];
+    const meta = FIELD_META[ev.conf.field] || FIELD_META.etc;
     const b = document.createElement("button");
     b.type = "button";
     b.className = "event-pill" + (ev.dl.status === "estimated" ? " estimated" : "");
@@ -788,6 +957,7 @@
     const unknown = (state.data.conferences || []).filter((conf) => {
       if (conf.deadlines.length > 0) return false;
       if (state.field !== "all" && conf.field !== state.field) return false;
+      if (state.favOnly && !isFavorite(conf.id)) return false;
       if (!matchesSearch(conf)) return false;
       return state.status === "all";
     });
@@ -900,6 +1070,7 @@
 
   // 학회 id → 게시판 번호(등급별 일련번호). 필터와 무관하게 번호가 고정되도록 전체 목록 기준으로 1회 생성
   let boardIndex = null;
+  let lastBoardRows = null; // 현재 게시판에 표시된 행 (CSV 내려받기용)
   function buildBoardIndex() {
     const year = new Date().getFullYear();
     const order = { "최우수": 0, "우수": 1 };
@@ -929,6 +1100,7 @@
       renderHistoricalBoard(historical);
       return;
     }
+    $("#board-version-note").textContent = "";
     if (!boardIndex) buildBoardIndex();
     const confs = (state.data.conferences || []).filter((conf) => {
       if (state.field !== "all" && conf.field !== state.field) return false;
@@ -939,6 +1111,13 @@
     confs.sort((a, b) => boardIndex.get(a.id).rank - boardIndex.get(b.id).rank);
 
     $("#board-heading").textContent = t("board.heading.count", { n: confs.length });
+    lastBoardRows = confs.map((conf) => {
+      const idx = boardIndex.get(conf.id);
+      const noteKey = conf.deadlines.length === 0
+        ? "board.note.noDeadline"
+        : (conf.deadlines.some((dl) => dl.status === "estimated") ? "board.note.estimated" : null);
+      return [idx.no, conf.field === "ai" ? "AI" : "CS", SUBFIELD_CODE[conf.field] || "Etc", displayAbbreviation(abbrOf(conf)), conf.fullName, idx.letter + (conf.rating ? " (" + conf.rating + ")" : ""), noteKey ? t(noteKey) : ""];
+    });
 
     const totalPages = Math.max(1, Math.ceil(confs.length / state.pageSize));
     if (state.page > totalPages) state.page = totalPages;
@@ -963,8 +1142,8 @@
         <td><span class="badge-cat ${isAI ? "cat-ai" : "cat-cs"}">${isAI ? "AI" : "CS"}</span></td>
         <td class="board-sub">${SUBFIELD_CODE[conf.field] || "Etc"}</td>
         <td class="board-abbr">${escapeHtml(displayAbbreviation(abbrOf(conf)))}</td>
-        <td class="board-name"><a href="${conf.url}" target="_blank" rel="noopener">${conf.fullName} <span aria-hidden="true">↗</span></a></td>
-        <td><span class="grade-badge grade-${idx.letter.toLowerCase()}" title="${conf.rating || ""}">${idx.letter}</span></td>
+        <td class="board-name"><a href="${escapeHtml(conf.url || "#")}" target="_blank" rel="noopener">${escapeHtml(conf.fullName)} <span aria-hidden="true">↗</span></a></td>
+        <td><span class="grade-badge grade-${idx.letter.toLowerCase()}" title="${escapeHtml(conf.rating || "")}">${idx.letter}</span></td>
         <td class="board-note">${noteKey ? t(noteKey) : ""}</td>`;
       tr.addEventListener("click", (e) => {
         if (!e.target.closest("a")) openModal(conf);
@@ -989,9 +1168,18 @@
     const start = (state.page - 1) * state.pageSize;
     const body = $("#board-body");
     body.innerHTML = "";
+    lastBoardRows = rows.map((conf, i) => {
+      const letter = GRADE_LETTER[conf.rating] || "B";
+      const category = conf.fieldKey ? fieldLabel(conf.fieldKey) : (conf.field || "—");
+      return [
+        `${version.key}-${String(i + 1).padStart(3, "0")}`, category, conf.subfield || "—",
+        displayAbbreviation(conf.abbreviation), conf.title, `${letter} (${conf.rating || ""})`,
+        conf.h5Index == null ? "" : `h5-index: ${conf.h5Index}`,
+      ];
+    });
     rows.slice(start, start + state.pageSize).forEach((conf, offset) => {
       const letter = GRADE_LETTER[conf.rating] || "B";
-      const category = conf.field || "—";
+      const category = conf.fieldKey ? fieldLabel(conf.fieldKey) : (conf.field || "—");
       const subfield = conf.subfield || "—";
       const note = conf.h5Index == null ? "" : `h5-index: ${conf.h5Index}`;
       const tr = document.createElement("tr");
@@ -1000,7 +1188,7 @@
         <td class="board-abbr">${escapeHtml(displayAbbreviation(conf.abbreviation))}</td>
         <td class="board-name">${escapeHtml(conf.title)}</td>
         <td><span class="grade-badge grade-${letter.toLowerCase()}" title="${escapeHtml(conf.rating)}">${letter}</span></td>
-        <td class="board-note">${note}</td>`;
+        <td class="board-note">${escapeHtml(note)}</td>`;
       body.appendChild(tr);
     });
     if (rows.length === 0) body.innerHTML = `<tr><td colspan="7"><p class="empty">${t("board.empty")}</p></td></tr>`;
@@ -1053,7 +1241,7 @@
   }
 
   function unknownCard(conf) {
-    const meta = FIELD_META[conf.field];
+    const meta = FIELD_META[conf.field] || FIELD_META.etc;
     const label = fieldLabel(conf.field);
     const el = document.createElement("div");
     el.className = "deadline-card";
@@ -1061,18 +1249,20 @@
     el.innerHTML = `
       <div class="dday"><span class="date-sub">${t("list.unknown")}</span></div>
       <div class="deadline-info">
-        <div class="conf-name">${conf.name}
-          <span class="badge badge-field" style="background:${meta.hex}">${label}</span>
+        <div class="conf-name">${escapeHtml(conf.name)}
+          <span class="badge badge-field" style="background:${meta.hex}">${escapeHtml(label)}</span>
           ${ratingBadge(conf)}
+          ${favButtonHtml(conf)}
         </div>
-        <div class="deadline-label">${conf.fullName}</div>
+        <div class="deadline-label">${escapeHtml(conf.fullName)}</div>
       </div>`;
-    el.addEventListener("click", () => openModal(conf));
+    bindFavButtons(el);
+    el.addEventListener("click", (e) => { if (!e.target.closest(".fav-btn")) openModal(conf); });
     return el;
   }
 
   function card(ev, isPast) {
-    const meta = FIELD_META[ev.conf.field];
+    const meta = FIELD_META[ev.conf.field] || FIELD_META.etc;
     const label = fieldLabel(ev.conf.field);
     const dday = ddayOf(ev.date);
     const el = document.createElement("div");
@@ -1087,15 +1277,17 @@
         <span class="date-sub">${fmtDate(ev.date)}</span>
       </div>
       <div class="deadline-info">
-        <div class="conf-name">${ev.conf.name}
-          <span class="badge badge-field" style="background:${meta.hex}">${label}</span>
+        <div class="conf-name">${escapeHtml(ev.conf.name)}
+          <span class="badge badge-field" style="background:${meta.hex}">${escapeHtml(label)}</span>
           ${ratingBadge(ev.conf)}
           ${statusBadge(ev.dl.status)}
+          ${favButtonHtml(ev.conf)}
         </div>
-        <div class="deadline-label">${ev.dl.label}</div>
-        <div class="conf-meta">📍 ${ev.conf.location} · 🗓️ ${confPeriod(ev.conf)}</div>
+        <div class="deadline-label">${escapeHtml(ev.dl.label)}</div>
+        <div class="conf-meta">📍 ${escapeHtml(ev.conf.location)} · 🗓️ ${escapeHtml(confPeriod(ev.conf))}</div>
       </div>`;
-    el.addEventListener("click", () => openModal(ev.conf));
+    bindFavButtons(el);
+    el.addEventListener("click", (e) => { if (!e.target.closest(".fav-btn")) openModal(ev.conf); });
     return el;
   }
 
@@ -1822,10 +2014,14 @@
   }
 
   // ── 모달 ─────────────────────────────────
+  let modalConf = null;
+  let lastFocus = null;
+
   function openModal(conf) {
-    const meta = FIELD_META[conf.field];
+    const meta = FIELD_META[conf.field] || FIELD_META.etc;
     const label = fieldLabel(conf.field);
     const body = $("#modal-body");
+    modalConf = conf;
 
     const rows = conf.deadlines
       .map((dl) => {
@@ -1834,7 +2030,7 @@
         const isPast = dday < 0;
         const mini = !isPast && dday <= 30 ? `<span class="mini-dday">${dday === 0 ? "D-Day" : "D-" + dday}</span>` : "";
         return `<li class="${isPast ? "past" : ""}">
-          <span>${dl.label} ${statusBadge(dl.status)}</span>
+          <span>${escapeHtml(dl.label)} ${statusBadge(dl.status)}</span>
           <span class="dl-date">${fmtDate(d)}${mini}</span>
         </li>`;
       })
@@ -1851,30 +2047,39 @@
       const e = new Date(y, m, day + 1);
       const eStr = `${e.getFullYear()}${String(e.getMonth() + 1).padStart(2, "0")}${String(e.getDate()).padStart(2, "0")}`;
       const text = encodeURIComponent(`[${conf.name}] ${next.dl.label}`);
-      const details = encodeURIComponent(`${conf.fullName}\n${t("modal.gcalDetails")}\n${conf.url}`);
+      const details = encodeURIComponent(`${conf.fullName}\n${t("modal.gcalDetails")}\n${conf.url || ""}`);
       gcalLink = `<a class="primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${s}/${eStr}&details=${details}">${t("modal.addToGCal")}</a>`;
     }
 
     body.innerHTML = `
-      <h3 id="modal-title">${conf.name}
-        <span class="badge badge-field" style="background:${meta.hex}">${label}</span>
+      <h3 id="modal-title">${escapeHtml(conf.name)}
+        <span class="badge badge-field" style="background:${meta.hex}">${escapeHtml(label)}</span>
         ${ratingBadge(conf)}
       </h3>
-      <p class="full-name">${conf.fullName}</p>
-      <div class="meta-row">📍 <strong>${t("modal.location")}</strong> · ${conf.location}</div>
-      <div class="meta-row">🗓️ <strong>${t("modal.dates")}</strong> · ${confPeriod(conf)}</div>
-      <div class="meta-row">⏰ <strong>${t("modal.tz")}</strong> · ${conf.tz || t("modal.tzDefault")}</div>
-      ${conf.note ? `<div class="meta-row">ℹ️ ${conf.note}</div>` : ""}
+      <p class="full-name">${escapeHtml(conf.fullName)}</p>
+      <div class="meta-row">📍 <strong>${t("modal.location")}</strong> · ${escapeHtml(conf.location)}</div>
+      <div class="meta-row">🗓️ <strong>${t("modal.dates")}</strong> · ${escapeHtml(confPeriod(conf))}</div>
+      <div class="meta-row">⏰ <strong>${t("modal.tz")}</strong> · ${escapeHtml(conf.tz || t("modal.tzDefault"))}</div>
+      ${conf.note ? `<div class="meta-row">ℹ️ ${escapeHtml(conf.note)}</div>` : ""}
       <ul class="modal-deadlines">${rows || `<li><span>${t("modal.noDeadlines")}</span></li>`}</ul>
       <div class="modal-actions">
+        ${favButtonHtml(conf)}
         ${gcalLink}
-        ${conf.url ? `<a target="_blank" rel="noopener" href="${conf.url}">${t("modal.officialSite")}</a>` : ""}
+        ${conf.url ? `<a target="_blank" rel="noopener" href="${escapeHtml(conf.url)}">${t("modal.officialSite")}</a>` : ""}
       </div>`;
 
+    bindFavButtons(body);
+    lastFocus = document.activeElement;
     $("#modal").hidden = false;
+    const closeBtn = document.querySelector("#modal .modal-close");
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeModal() {
-    $("#modal").hidden = true;
+    const modal = $("#modal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modalConf = null;
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
 })();

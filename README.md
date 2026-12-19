@@ -8,6 +8,7 @@
 - 📋 목록: **https://leemgs.github.io/conference_field/#list**
 - 📊 대시보드: **https://leemgs.github.io/conference_field/#dashboard**
 - 📚 저널: **https://leemgs.github.io/conference_field/#journals**
+- 🎓 AI Expert: **https://leemgs.github.io/conference_field/#aiexpert**
 
 **12개 분야 탑티어 학회**(ICML, AAAI, CVPR, SOSP, SIGCOMM, CHI, PLDI 등)의 논문 제출 마감일과 **8개 분야 309개 최우수·우수 저널**의 등급·SJR 정보를 한곳에서 조회할 수 있는 웹사이트입니다.
 
@@ -18,9 +19,11 @@
 - **🗂️ 연도별 컨퍼런스 목록** — Field (industry view) 기준 2024년, 2025년, 2026년 및 2026년 하반기 목록을 선택 조회
 - **🔍 검색·필터** — 학회 약어·전체 이름 검색, 결과별 인터넷 검색 팝업 / 분야 12종(시스템·AI·데이터·네트워크·보안·PL/SE·HCI·이론·HW·AR/VR·헬스·기타) / 상태(✅ 확정 · 🔮 예상)
 - **🏆 등급 배지** — `data/list_conf.csv` 기준 최우수/우수 등급 표시
-- **📚 저널 탐색** — Field (industry view) 목록의 8개 분야, 309개 최우수/우수 저널을 분야·등급·이름으로 검색하고 SJR 확인. **기준 연도 메뉴**로 연도별(2026년 하반기·2025년) 저널 목록을 선택 조회 (컨퍼런스 연도별 목록과 동일한 방식)
+- **📚 저널 탐색** — Field (industry view) 목록의 8개 분야, 309개 최우수/우수 저널을 분야·등급·이름으로 검색하고 SJR 확인. **기준 연도 메뉴**로 연도별(2026년 하반기·2025년) 저널 목록을 선택 조회하고, **정렬**(SJR 높은순·저널명순·분야순)을 바꿀 수 있습니다 (컨퍼런스 연도별 목록과 동일한 방식)
+- **⭐ 관심 학회(즐겨찾기)** — 학회 카드·검색 결과·상세 모달의 ☆를 누르면 브라우저(`localStorage`)에 저장되고, `★ 관심 학회만` 필터로 즐겨찾기한 학회의 마감만 모아 볼 수 있습니다
+- **⬇ CSV 내려받기** — 목록 뷰에서 현재 검색·분야 필터가 적용된 학회 목록을 CSV로 내려받습니다
 - **📊 대시보드 뷰** — **기준 연도 메뉴**로 요약 타일(전체/최우수/우수 학회 수)과 ① 카테고리(도메인)별 등급 현황을 연도별(기본 2026년 하반기·77개 / 2026·2025·2024 / 전체 마감일 추적 183개)로 선택 조회. ② 향후 12개월 월별 마감 현황(월 클릭 시 해당 월 목록) ③ 🇰🇷 한국 개최 학회 현황 및 🇯🇵 일본 개최 학회 현황(연도별: 학회명·제출마감일·개최지·학회 일정·학회 사이트) ④ 매년 학회별 등재 논문 수 차트는 마감일 정보가 있는 **마감일 추적 전체 목록** 기준입니다. 모든 차트는 표 뷰·툴팁·키보드 접근을 지원
-- **🎓 AI Expert 뷰** — AI 전문가 인증 대상 **13개 최상위 학회**(ICML, ICLR, AAAI, NeurIPS, IJCAI, CVPR, ICCV, ECCV, ACL, EMNLP, NAACL, ICASSP, INTERSPEECH)를 조회. **기준 연도 메뉴**로 연도별 대상 리스트를 선택하고, 선택 연도의 **컨퍼런스 리스트 등재/미등재**를 요약(예: 2026년 하반기 기준 ICASSP·INTERSPEECH 미등재)하며, 13개 학회의 **월별 제출 일정**을 함께 열람 (데이터: [`docs/data/ai_expert.json`](docs/data/ai_expert.json))
+- **🎓 AI Expert 뷰** — AI 전문가 인증 대상 **13개 최상위 학회**(ICML, ICLR, AAAI, NeurIPS, IJCAI, CVPR, ICCV, ECCV, ACL, EMNLP, NAACL, ICASSP, INTERSPEECH)를 조회. **기준 연도 메뉴**로 연도별 대상 리스트를 선택하고, 대상 학회 **검색**과 선택 연도의 **컨퍼런스 리스트 등재/미등재**를 요약(예: 2026년 하반기 기준 ICASSP·INTERSPEECH 미등재)하며, 13개 학회의 **월별 제출 일정**을 함께 열람 (데이터: [`docs/data/ai_expert.json`](docs/data/ai_expert.json))
 - **🇰🇷🇯🇵 특별 관리 학회(빨간색 표기, 13개)** — ICML, ICLR, AAAI, NeurIPS, IJCAI, CVPR, ICCV, ECCV, ACL, EMNLP, NAACL, ICASSP, INTERSPEECH가 한국·일본에서 개최되면 대시보드 한국/일본 개최 표에 빨간색으로 강조됩니다 (목록 수정: `docs/assets/app.js`의 `KOREA_WATCH_IDS`, 개최지 판별: `KOREA_RE`·`JAPAN_RE`)
 - **📅 ICS 구독 피드** — [`docs/conferences.ics`](docs/conferences.ics)를 구글 캘린더 등에서 URL로 구독
 - **➕ 구글 캘린더 추가** — 학회 상세 모달에서 다음 마감을 원클릭 등록

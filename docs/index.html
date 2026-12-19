@@ -6,7 +6,9 @@
   <meta name="color-scheme" content="light dark" />
   <title>탑티어 학회 마감일·저널 탐색기</title>
   <meta name="description" content="12개 분야 탑티어 학회 마감일과 산업 분야 관점의 309개 최우수·우수 저널을 한곳에서 탐색하세요" />
-  <link rel="stylesheet" href="assets/style.css?v=20260915-4" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/style.css?v=20261219-1" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
 </head>
 <body>
@@ -53,6 +55,13 @@
           <button type="button" class="chip active" data-status="all" data-i18n="common.all">전체</button>
           <button type="button" class="chip" data-status="confirmed" data-i18n="status.confirmed">✅ 확정</button>
           <button type="button" class="chip" data-status="estimated" data-i18n="status.estimated">🔮 예상</button>
+        </div>
+      </div>
+      <div class="control-row" id="favorites-row">
+        <span class="control-label" id="fav-label">관심</span>
+        <div class="chip-group" id="favorites-filter">
+          <button type="button" class="chip" id="fav-only" aria-pressed="false">★ 관심 학회만 (0)</button>
+          <button type="button" class="chip chip-quiet" id="fav-clear" hidden>관심 모두 해제</button>
         </div>
       </div>
     </section>
@@ -212,6 +221,7 @@
             <option value="100">100</option>
           </select>
         </label>
+        <button type="button" class="board-btn" id="board-csv" data-i18n="board.exportCsv">⬇ CSV 내려받기</button>
       </div>
       <p class="board-version-note" id="board-version-note"></p>
       <div class="board-wrap">
@@ -242,6 +252,7 @@
         <label><span data-i18n="board.year">기준 연도</span> <select id="journal-year"></select></label>
         <label><span data-i18n="journal.field">분야</span> <select id="journal-field"><option value="all" data-i18n="journal.allFields">전체 분야</option></select></label>
         <label><span data-i18n="journal.rating">등급</span> <select id="journal-rating"><option value="all" data-i18n="journal.allRatings">전체 등급</option><option value="최우수" data-i18n="rating.top">최우수</option><option value="우수" data-i18n="rating.good">우수</option></select></label>
+        <label><span data-i18n="journal.sort">정렬</span> <select id="journal-sort"><option value="sjr" data-i18n="journal.sort.sjr">SJR 높은순</option><option value="title" data-i18n="journal.sort.title">저널명순</option><option value="field" data-i18n="journal.sort.field">분야순</option></select></label>
       </div>
       <div class="board-wrap"><table class="board-table journal-table">
         <thead><tr><th data-i18n="journal.field">분야</th><th data-i18n="journal.rating">등급</th><th data-i18n="journal.th.title">Journal Title</th><th data-i18n="journal.th.sjr">SJR</th></tr></thead>
@@ -260,6 +271,7 @@
       </div>
       <div class="journal-filters" data-i18n-aria-label="aria.aiFilter" aria-label="AI Expert 필터">
         <label><span data-i18n="board.year">기준 연도</span> <select id="aiexpert-year"></select></label>
+        <label><span data-i18n="search.label">검색</span> <input type="search" id="ai-search" data-i18n-placeholder="ai.searchPlaceholder" placeholder="학회명 검색 (예: NeurIPS, ICML)" autocomplete="off" /></label>
       </div>
 
       <div class="ai-summary" id="ai-summary"></div>
@@ -304,7 +316,7 @@
   </div>
 
   <script src="assets/site.js?v=20261202-1"></script>
-  <script src="assets/i18n.js?v=20260915-5"></script>
-  <script src="assets/app.js?v=20260915-6"></script>
+  <script src="assets/i18n.js?v=20261219-1"></script>
+  <script src="assets/app.js?v=20261219-1"></script>
 </body>
 </html>
