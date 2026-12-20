@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
     {
@@ -1077,6 +1077,31 @@
       ]
     },
     {
+      "id": "ase",
+      "name": "ASE 2027",
+      "fullName": "IEEE/ACM International Conference on Automated Software Engineering",
+      "field": "plse",
+      "rating": "최우수",
+      "location": "El Paso, Texas, USA",
+      "confText": "October 24-28, 2027",
+      "url": "https://conf.researchr.org/home/ase-2027",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-03-04",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Early rejection May 19. Initial notification June 10. Major revision due July 8 with final notification July 27.)",
+          "date": "2027-03-10",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
       "id": "ecml-pkdd",
       "name": "ECML PKDD 2027",
       "fullName": "European Conference on Machine learning and knowledge discovery in databases",
@@ -1173,25 +1198,6 @@
           "label": "논문 마감",
           "date": "2027-04-01",
           "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "ase",
-      "name": "ASE 2027",
-      "fullName": "IEEE/ACM International Conference on Automated Software Engineering",
-      "field": "plse",
-      "rating": "최우수",
-      "location": "미정",
-      "confText": "2027년 (예정)",
-      "url": "https://conf.researchr.org/home/ase-2026",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "paper",
-          "label": "논문 마감 (예상)",
-          "date": "2027-03-26",
-          "status": "estimated"
         }
       ]
     },
