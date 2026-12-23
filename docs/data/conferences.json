@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
     {
@@ -205,25 +205,6 @@
           "type": "paper",
           "label": "논문 마감",
           "date": "2027-03-01",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
-      "id": "icme",
-      "name": "ICME 2027",
-      "fullName": "IEEE International Conference on Multimedia and Expo",
-      "field": "hci",
-      "rating": "우수",
-      "location": "Xiamen, China",
-      "confText": "July 13-17, 2027",
-      "url": "https://2027.ieeeicme.org/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-12-30",
           "status": "confirmed"
         }
       ]
@@ -466,6 +447,25 @@
       "location": "Sorrento, Italy",
       "confText": "June 27 - July 2, 2027",
       "url": "https://2027.ieee-isit.org/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2027-01-10",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "icme",
+      "name": "ICME 2027",
+      "fullName": "IEEE International Conference on Multimedia and Expo",
+      "field": "hci",
+      "rating": "우수",
+      "location": "Xiamen, China",
+      "confText": "July 13-17, 2027",
+      "url": "https://2027.ieeeicme.org/",
       "tz": "AoE",
       "deadlines": [
         {
@@ -1097,6 +1097,31 @@
           "type": "paper",
           "label": "논문 마감 (Paper submission deadline: March 1, 2027; exact cutoff time and timezone not specified on the official IEEE RAS event page)",
           "date": "2027-03-01",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "iccv",
+      "name": "ICCV 2027",
+      "fullName": "International Conference on Computer Vision",
+      "field": "ai",
+      "rating": "최우수",
+      "location": "Hong Kong, China",
+      "confText": "October 5-7, 2027",
+      "url": "https://iccv.thecvf.com/Conferences/2027",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-03-04",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감",
+          "date": "2027-03-11",
           "status": "confirmed"
         }
       ]
@@ -3425,18 +3450,6 @@
       "confText": "일정 미확인",
       "url": "",
       "note": "공식 마감일 데이터 미확보 — 공식 사이트를 확인하세요.",
-      "deadlines": []
-    },
-    {
-      "id": "iccv",
-      "name": "ICCV 2027",
-      "fullName": "International Conference on Computer Vision",
-      "field": "ai",
-      "rating": "최우수",
-      "location": "Hong Kong, China",
-      "confText": "October 5-7, 2027",
-      "url": "https://iccv.thecvf.com/Conferences/2027",
-      "tz": "AoE",
       "deadlines": []
     },
     {
