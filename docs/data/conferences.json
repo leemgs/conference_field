@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
     {
@@ -652,6 +652,43 @@
           "type": "paper",
           "label": "논문 마감 (Schedule for TCHES Volume 2027/4)",
           "date": "2027-04-15",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "sigkdd",
+      "name": "SIGKDD 2027",
+      "fullName": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+      "field": "data",
+      "rating": "최우수",
+      "location": "San Jose, California, USA",
+      "confText": "August 1-5, 2027",
+      "url": "https://kdd2027.kdd.org/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2026-07-19",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (1st round of 2 total rounds)",
+          "date": "2026-07-26",
+          "status": "confirmed"
+        },
+        {
+          "type": "abstract",
+          "label": "초록 마감",
+          "date": "2027-01-18",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (2nd round of 2 total rounds)",
+          "date": "2027-01-25",
           "status": "confirmed"
         }
       ]
@@ -1656,25 +1693,6 @@
       ]
     },
     {
-      "id": "cikm",
-      "name": "CIKM 2027",
-      "fullName": "International Conference on Information and Knowledge Management",
-      "field": "data",
-      "rating": "최우수",
-      "location": "미정",
-      "confText": "2027년 (예정)",
-      "url": "https://cikm2026.diag.uniroma1.it/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "paper",
-          "label": "논문 마감 (예상)",
-          "date": "2027-05-23",
-          "status": "estimated"
-        }
-      ]
-    },
-    {
       "id": "pods",
       "name": "PODS 2028",
       "fullName": "Symposium on Principles of Database",
@@ -1990,25 +2008,6 @@
           "type": "paper",
           "label": "논문 마감 (예상)",
           "date": "2027-07-18",
-          "status": "estimated"
-        }
-      ]
-    },
-    {
-      "id": "sigkdd",
-      "name": "SIGKDD 2028",
-      "fullName": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
-      "field": "data",
-      "rating": "최우수",
-      "location": "미정",
-      "confText": "2028년 (예정)",
-      "url": "https://kdd2027.kdd.org/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "paper",
-          "label": "논문 마감 (예상)",
-          "date": "2027-07-26",
           "status": "estimated"
         }
       ]
@@ -3280,6 +3279,18 @@
       "confText": "일정 미확인",
       "url": "",
       "note": "공식 마감일 데이터 미확보 — 공식 사이트를 확인하세요.",
+      "deadlines": []
+    },
+    {
+      "id": "cikm",
+      "name": "CIKM 2027",
+      "fullName": "International Conference on Information and Knowledge Management",
+      "field": "data",
+      "rating": "최우수",
+      "location": "International Convention Centre Sydney, Sydney, Australia",
+      "confText": "November 1-5, 2027",
+      "url": "https://cikm2027.org/",
+      "tz": "AoE",
       "deadlines": []
     },
     {
