@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="conference_field logo" width="100%">
+</p>
+
 # 🎓 Top-Tier Conference Deadlines & Journal Explorer
 
  
