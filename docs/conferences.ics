@@ -821,12 +821,12 @@ URL:https://kdd2027.kdd.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:usenix-atc-paper-2027-01-19@leemgs.github.io
-DTSTAMP:20261227T214519Z
+DTSTAMP:20261228T231126Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
-SUMMARY:[USENIX ATC 2027] 논문 마감 (확정)
-DESCRIPTION:USENIX Annual Technical Conference\n장소: Rennes\, France\n
- 마감 기준시: AoE\n공식 사이트: https://atc.sigops.org/2027/
+SUMMARY:[ACM SIGOPS ATC 2027] 논문 마감 (확정)
+DESCRIPTION:ACM SIGOPS Annual Technical Conference\n장소: Rennes\, Franc
+ e\n마감 기준시: AoE\n공식 사이트: https://atc.sigops.org/2027/
 URL:https://atc.sigops.org/2027/
 END:VEVENT
 BEGIN:VEVENT

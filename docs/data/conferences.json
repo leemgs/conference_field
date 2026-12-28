@@ -695,8 +695,8 @@
     },
     {
       "id": "usenix-atc",
-      "name": "USENIX ATC 2027",
-      "fullName": "USENIX Annual Technical Conference",
+      "name": "ACM SIGOPS ATC 2027",
+      "fullName": "ACM SIGOPS Annual Technical Conference",
       "field": "sys",
       "rating": "최우수",
       "location": "Rennes, France",

@@ -35,6 +35,23 @@ class BuildDataTests(unittest.TestCase):
         row = {"id": "iclr", "deadlines": [{"status": "confirmed", "date": "2026-10-01"}]}
         self.assertEqual(build_data.apply_override(row, date(2026, 8, 1))["deadlines"][0]["date"], "2026-10-01")
 
+    def test_atc_2027_display_metadata_preserves_calendar_identity(self):
+        row = {
+            "id": "usenix-atc", "name": "USENIX ATC 2027",
+            "fullName": "USENIX Annual Technical Conference",
+            "url": "https://atc.sigops.org/2027/",
+            "deadlines": [{"type": "paper", "date": "2027-01-19",
+                           "status": "confirmed"}],
+        }
+        before = dict(row)
+        result = build_data.apply_display_metadata(
+            build_data.apply_override(row, date(2026, 12, 28)))
+        self.assertEqual(result, dict(before, name="ACM SIGOPS ATC 2027",
+                                     fullName="ACM SIGOPS Annual Technical Conference"))
+        historical = dict(before, name="USENIX ATC 2025",
+                          url="https://www.usenix.org/conference/atc25")
+        self.assertEqual(build_data.apply_display_metadata(dict(historical)), historical)
+
     def test_valid_source_parses(self):
         with tempfile.TemporaryDirectory() as directory:
             sub = Path(directory) / "ai"

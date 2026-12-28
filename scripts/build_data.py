@@ -248,6 +248,18 @@ def apply_override(result, today):
     return result
 
 
+def apply_display_metadata(result):
+    """Correct renamed venue display metadata without changing its stable ID."""
+    # USENIX ATC ended in 2025; ACM SIGOPS ATC 2027 is a separate organizer.
+    # Preserve existing calendar subscription UIDs for the 2027 event.
+    if (result["id"] == "usenix-atc"
+            and result["name"] == "USENIX ATC 2027"
+            and result.get("url", "").startswith("https://atc.sigops.org/2027/")):
+        result.update(name="ACM SIGOPS ATC 2027",
+                      fullName="ACM SIGOPS Annual Technical Conference")
+    return result
+
+
 def build(conf_dir: Path):
     today = date.today()
     rows = load_csv()
@@ -275,7 +287,7 @@ def build(conf_dir: Path):
             unmatched.append(row["abbr"])
             result = {**base, "location": "미확인", "confText": "일정 미확인",
                       "url": "", "note": KNOWN_UNMATCHED_NOTE, "deadlines": []}
-            out.append(apply_override(result, today))
+            out.append(apply_display_metadata(apply_override(result, today)))
             continue
 
         matched += 1
@@ -283,7 +295,7 @@ def build(conf_dir: Path):
         if cycle is None:
             result = {**base, "location": "미확인", "confText": "일정 미확인",
                       "url": "", "note": KNOWN_UNMATCHED_NOTE, "deadlines": []}
-            out.append(apply_override(result, today))
+            out.append(apply_display_metadata(apply_override(result, today)))
             continue
 
         year = cycle.get("year")
@@ -317,7 +329,7 @@ def build(conf_dir: Path):
                   "confText": conf_text, "url": url, "tz": tz,
                   "deadlines": deadlines}
 
-        out.append(apply_override(result, today))
+        out.append(apply_display_metadata(apply_override(result, today)))
 
     def sort_key(c):
         future = [d["date"] for d in c["deadlines"] if d["date"] >= today.isoformat()]
