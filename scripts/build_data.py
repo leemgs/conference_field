@@ -150,6 +150,8 @@ def load_csv():
 
 def load_ccfddl(conf_dir: Path):
     """(TITLE_UPPER, sub) → entry 및 TITLE_UPPER → [entry] 인덱스 구축."""
+    if not conf_dir.is_dir():
+        raise ValueError(f"ccfddl conference directory not found: {conf_dir}")
     by_title = {}
     for path in sorted(conf_dir.glob("*/*.yml")):
         try:
@@ -160,6 +162,8 @@ def load_ccfddl(conf_dir: Path):
             title = str(entry.get("title", "")).strip()
             if title:
                 by_title.setdefault(title.upper(), []).append(entry)
+    if not by_title:
+        raise ValueError(f"No conference entries found in {conf_dir}; refusing to overwrite deadlines.")
     return by_title
 
 
@@ -227,6 +231,23 @@ def cycle_gap(entry):
     return 1
 
 
+def apply_override(result, today):
+    """Use a manual override only while it contains a non-expired deadline."""
+    override = OVERRIDES.get(result["id"])
+    if not override:
+        return result
+    today_iso = today.isoformat()
+    has_future = any(d["date"] >= today_iso for d in override["deadlines"])
+    has_future_confirmed = any(
+        d["status"] == "confirmed" and d["date"] >= today_iso
+        for d in result["deadlines"]
+    )
+    if has_future and not has_future_confirmed:
+        result.update(override)
+        result.pop("note", None)
+    return result
+
+
 def build(conf_dir: Path):
     today = date.today()
     rows = load_csv()
@@ -252,15 +273,17 @@ def build(conf_dir: Path):
 
         if not entry:
             unmatched.append(row["abbr"])
-            out.append({**base, "location": "미확인", "confText": "일정 미확인",
-                        "url": "", "note": KNOWN_UNMATCHED_NOTE, "deadlines": []})
+            result = {**base, "location": "미확인", "confText": "일정 미확인",
+                      "url": "", "note": KNOWN_UNMATCHED_NOTE, "deadlines": []}
+            out.append(apply_override(result, today))
             continue
 
         matched += 1
         cycle, is_past_only = pick_cycle(entry, today)
         if cycle is None:
-            out.append({**base, "location": "미확인", "confText": "일정 미확인",
-                        "url": "", "note": KNOWN_UNMATCHED_NOTE, "deadlines": []})
+            result = {**base, "location": "미확인", "confText": "일정 미확인",
+                      "url": "", "note": KNOWN_UNMATCHED_NOTE, "deadlines": []}
+            out.append(apply_override(result, today))
             continue
 
         year = cycle.get("year")
@@ -294,14 +317,7 @@ def build(conf_dir: Path):
                   "confText": conf_text, "url": url, "tz": tz,
                   "deadlines": deadlines}
 
-        has_future_confirmed = any(
-            d["status"] == "confirmed" and d["date"] >= today.isoformat()
-            for d in deadlines
-        )
-        if conf_id in OVERRIDES and not has_future_confirmed:
-            result.update(OVERRIDES[conf_id])
-
-        out.append(result)
+        out.append(apply_override(result, today))
 
     def sort_key(c):
         future = [d["date"] for d in c["deadlines"] if d["date"] >= today.isoformat()]

@@ -39,29 +39,34 @@
 ## 📁 저장소 구조
 
 ```
-conference/
+conference_field/
 ├── data/
-│   └── list_conf.csv        # 학회 목록·분야·등급 (진실의 원천 ①)
+│   ├── list_conf.csv        # 학회 목록·분야·등급 (진실의 원천 ①)
 │   └── list_journal.csv     # 2026년 하반기 저널 목록·분야·등급·SJR
 ├── field-conference-list-v37-20260820_200532.docx # 연도별 컨퍼런스 원본 문서
 ├── docs/                    # GitHub Pages 정적 사이트
 │   ├── index.html           # 메인 페이지 (달력/목록 뷰)
 │   ├── assets/
 │   │   ├── style.css        # 스타일 (다크모드 지원)
-│   │   └── app.js           # 캘린더 렌더링/필터/모달 로직
+│   │   ├── app.js           # 캘린더 렌더링/필터/모달 로직
+│   │   ├── i18n.js          # 언어 전환
+│   │   └── site.js          # 사이트 공통 로직
 │   ├── data/
 │   │   ├── conferences.json # 마감일 데이터 (빌드 산출물, 진실의 원천 ②)
 │   │   ├── journals.json    # 저널 탐색용 데이터 (최신 기준 연도)
 │   │   ├── journal_history.json # 연도별(2026 하반기·2025) 저널 목록
 │   │   ├── ai_expert.json       # 연도별 AI Expert 대상 학회(13개) 목록
 │   │   ├── conference_history.json # 2024~2026 연도별 컨퍼런스 목록
-│   │   └── paper_stats.json # 학회별 연도별 논문 수 (대시보드용)
+│   │   ├── paper_stats.json # 학회별 연도별 논문 수 (대시보드용)
+│   │   └── paper_countries.json # OpenAlex 제1저자 소속 국가 분포
 │   └── conferences.ics      # 구독용 ICS 피드 (자동 생성물)
 ├── scripts/
 │   ├── build_data.py        # CSV + ccfddl → conferences.json 생성
 │   ├── build_paper_stats.py # DBLP → paper_stats.json 갱신
+│   ├── build_paper_countries.py # OpenAlex → paper_countries.json 갱신
 │   ├── build_conference_history.py # DOCX → 연도별 컨퍼런스 JSON 생성
 │   └── generate_ics.py      # conferences.json → ICS 피드 생성
+├── tests/                  # 오프라인 회귀 테스트
 └── README.md
 ```
 
@@ -74,6 +79,9 @@ conference/
 # 1. ccfddl 데이터셋 받기
 git clone --depth 1 https://github.com/ccfddl/ccf-deadlines.git /tmp/ccfddl
 
+# Python 3.12 + PyYAML 설치 (CI와 동일)
+python3 -m pip install "PyYAML>=6"
+
 # 2. 데이터 빌드 (docs/data/conferences.json 생성)
 python3 scripts/build_data.py --ccfddl /tmp/ccfddl/conference
 
@@ -82,7 +90,8 @@ python3 scripts/generate_ics.py
 ```
 
 - 학회 추가/삭제/등급 변경은 `data/list_conf.csv`를 수정한 뒤 위 과정을 다시 실행합니다.
-- ccfddl에 아직 없는 공식 확정 일정은 `scripts/build_data.py`의 `OVERRIDES`에 추가합니다.
+- ccfddl에 아직 없는 공식 확정 일정은 `scripts/build_data.py`의 `OVERRIDES`에 추가합니다. 현재 날짜 이후 일정이 있는 수동 항목만 자동 데이터에 적용되며, 공식 확정 미래 일정이 있으면 덮어쓰지 않습니다.
+- 원본 디렉터리가 없거나 비어 있으면 빌드는 실패하고 기존 JSON을 보존합니다.
 - ccfddl과 매칭되지 않는 일부 학회(ISSCC, LREC 등 30여 개)는 "마감일 미확인"으로 표시됩니다.
 
 ## 📊 논문 수 데이터 갱신 방법 (대시보드)
@@ -119,6 +128,18 @@ python3 scripts/build_paper_stats.py --from 2018 --to 2025
 python3 -m http.server 8000 --directory docs
 # http://localhost:8000 접속
 ```
+
+## 🧪 오프라인 검증
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q scripts
+node --check docs/assets/app.js
+node --check docs/assets/i18n.js
+node --check docs/assets/site.js
+```
+
+테스트는 임시 파일과 예제 YAML만 사용하며 외부 데이터 API에 요청하지 않습니다.
 
 ## 🌐 GitHub Pages 배포
 
