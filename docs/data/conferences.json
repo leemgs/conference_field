@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
     {
@@ -2450,6 +2450,25 @@
       ]
     },
     {
+      "id": "iclr",
+      "name": "ICLR 2028",
+      "fullName": "International Conference on Learning Representation",
+      "field": "ai",
+      "rating": "최우수",
+      "location": "미정",
+      "confText": "2028년 (예정)",
+      "url": "https://iclr.cc/Conferences/2027",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "paper",
+          "label": "논문 마감 (예상)",
+          "date": "2027-09-25",
+          "status": "estimated"
+        }
+      ]
+    },
+    {
       "id": "saner",
       "name": "SANER 2028",
       "fullName": "IEEE International Conference on Software Analysis, Evolution and Reengineering",
@@ -2844,6 +2863,25 @@
           "type": "paper",
           "label": "논문 마감 (예상)",
           "date": "2027-11-12",
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "cvpr",
+      "name": "CVPR 2028",
+      "fullName": "Computer Vision and Pattern Recognition",
+      "field": "ai",
+      "rating": "최우수",
+      "location": "미정",
+      "confText": "2028년 (예정)",
+      "url": "https://cvpr.thecvf.com/Conferences/2027",
+      "tz": "UTC-12",
+      "deadlines": [
+        {
+          "type": "paper",
+          "label": "논문 마감 (예상)",
+          "date": "2027-11-16",
           "status": "estimated"
         }
       ]
@@ -3318,31 +3356,6 @@
       "deadlines": []
     },
     {
-      "id": "cvpr",
-      "name": "CVPR 2027",
-      "fullName": "Computer Vision and Pattern Recognition",
-      "field": "ai",
-      "rating": "최우수",
-      "location": "미정",
-      "confText": "June 20-25, 2027",
-      "url": "https://cvpr.thecvf.com",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "논문 등록(초록) 마감",
-          "date": "2026-11-15",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (예상)",
-          "date": "2026-11-19",
-          "status": "estimated"
-        }
-      ]
-    },
-    {
       "id": "cvpr-w",
       "name": "CVPR-W",
       "fullName": "CVPR Workshops (※ Peer Review를 받고 발표된 논문에 대해서만 실적 인정)",
@@ -3437,31 +3450,6 @@
       "url": "",
       "note": "공식 마감일 데이터 미확보 — 공식 사이트를 확인하세요.",
       "deadlines": []
-    },
-    {
-      "id": "iclr",
-      "name": "ICLR 2027",
-      "fullName": "International Conference on Learning Representation",
-      "field": "ai",
-      "rating": "최우수",
-      "location": "브라질",
-      "confText": "April 24-28, 2027",
-      "url": "https://iclr.cc",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "abstract",
-          "label": "초록 마감",
-          "date": "2026-09-19",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감",
-          "date": "2026-09-24",
-          "status": "confirmed"
-        }
-      ]
     },
     {
       "id": "ieee-bhi-bsn",
