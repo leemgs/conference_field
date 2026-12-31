@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "note": "마감일은 각 학회 공지 기준(대부분 AoE/UTC-12)입니다. 'estimated' 항목은 직전 개최 패턴 기반 예상 일정이며, 등급(rating)은 data/list_conf.csv 기준입니다.",
   "conferences": [
     {
@@ -620,43 +620,6 @@
       ]
     },
     {
-      "id": "ches",
-      "name": "CHES 2027",
-      "fullName": "Cryptographic Hardware and Embedded Systems",
-      "field": "sec",
-      "rating": "우수",
-      "location": "Cancún, Mexico",
-      "confText": "September 6 - 9, 2027",
-      "url": "https://ches.iacr.org/2027/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "paper",
-          "label": "논문 마감 (Schedule for TCHES Volume 2027/1)",
-          "date": "2026-07-15",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (Schedule for TCHES Volume 2027/2)",
-          "date": "2026-10-15",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (Schedule for TCHES Volume 2027/3)",
-          "date": "2027-01-15",
-          "status": "confirmed"
-        },
-        {
-          "type": "paper",
-          "label": "논문 마감 (Schedule for TCHES Volume 2027/4)",
-          "date": "2027-04-15",
-          "status": "confirmed"
-        }
-      ]
-    },
-    {
       "id": "sigkdd",
       "name": "SIGKDD 2027",
       "fullName": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
@@ -910,6 +873,37 @@
           "label": "논문 마감 (예상)",
           "date": "2027-02-12",
           "status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "ches",
+      "name": "CHES 2027",
+      "fullName": "Cryptographic Hardware and Embedded Systems",
+      "field": "sec",
+      "rating": "우수",
+      "location": "Cancún, Mexico",
+      "confText": "September 6 - 9, 2027",
+      "url": "https://ches.iacr.org/2027/",
+      "tz": "AoE",
+      "deadlines": [
+        {
+          "type": "paper",
+          "label": "논문 마감 (Schedule for TCHES Volume 2027/1)",
+          "date": "2026-07-15",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Schedule for TCHES Volume 2027/2)",
+          "date": "2026-10-15",
+          "status": "confirmed"
+        },
+        {
+          "type": "paper",
+          "label": "논문 마감 (Schedule for TCHES Volume 2027/3 (final regular issue; Issue 4 submission cancelled; other dates tentative))",
+          "date": "2027-02-15",
+          "status": "confirmed"
         }
       ]
     },
@@ -1650,25 +1644,6 @@
           "type": "paper",
           "label": "논문 마감 (예상)",
           "date": "2027-05-07",
-          "status": "estimated"
-        }
-      ]
-    },
-    {
-      "id": "sec",
-      "name": "SEC 2027",
-      "fullName": "ACM/IEEE Symposium on Edge Computing",
-      "field": "sys",
-      "rating": "우수",
-      "location": "미정",
-      "confText": "2027년 (예정)",
-      "url": "https://acm-ieee-sec.org/2026/",
-      "tz": "AoE",
-      "deadlines": [
-        {
-          "type": "paper",
-          "label": "논문 마감 (예상)",
-          "date": "2027-05-08",
           "status": "estimated"
         }
       ]
@@ -3593,6 +3568,18 @@
       "confText": "일정 미확인",
       "url": "",
       "note": "공식 마감일 데이터 미확보 — 공식 사이트를 확인하세요.",
+      "deadlines": []
+    },
+    {
+      "id": "sec",
+      "name": "SEC 2027",
+      "fullName": "ACM/IEEE Symposium on Edge Computing",
+      "field": "sys",
+      "rating": "우수",
+      "location": "Duke University, Durham, North Carolina, USA",
+      "confText": "TBD",
+      "url": "https://www.acm-ieee-sec.org/2027/",
+      "tz": "AoE",
       "deadlines": []
     },
     {
