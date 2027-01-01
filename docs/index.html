@@ -10,6 +10,20 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="assets/style.css?v=20261219-1" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+<style>
+.visual-roadmap {margin:1.5rem 0;padding:1.2rem;border:1px solid #64748b66;border-radius:14px;background:linear-gradient(145deg,#64748b10,#0ea5e910);text-align:left;color:inherit}
+.visual-roadmap h2{font-size:1.25rem;margin:0 0 .8rem;color:inherit}
+.visual-roadmap ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.65rem;list-style:none;margin:0;padding:0}
+.visual-roadmap li{padding:.85rem;border-radius:10px;border:1px solid #64748b66;min-width:0;overflow-wrap:anywhere;margin:0}
+.visual-roadmap li strong{display:block;color:inherit;margin-bottom:.4rem;font-size:1rem}
+.visual-roadmap .step-num{display:block;font-size:.8rem;color:inherit;font-weight:bold;margin-bottom:.5rem;opacity:.9}
+.visual-roadmap p{font-size:.88rem;line-height:1.5;margin:.8rem 0 0;color:inherit}
+.visual-roadmap a{text-decoration:underline;text-underline-offset:3px}
+.visual-roadmap .summary-row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+.visual-roadmap meter{width:100%;height:1rem;accent-color:#0284c7}
+.visual-roadmap ul{list-style:none;padding:0;margin:0}
+.visual-roadmap ul li{border:0;padding:.25rem 0}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -66,6 +80,7 @@
       </div>
     </section>
 
+    <section class="visual-roadmap" aria-label="학회 투고 계획 / Submission planning"><h2>학회 투고 계획 / Submission planning</h2><ol><li><span class="step-num">01</span><strong>분야 탐색 / Discover</strong>분야·학회명 검색 / Field and search</li><li><span class="step-num">02</span><strong>일자 판단 / Check</strong>확정·예상·미확인 구분 / Status</li><li><span class="step-num">03</span><strong>비교 / Compare</strong>달력·등급·저널·통계 / Views</li><li><span class="step-num">04</span><strong>검증 / Verify</strong>주최측 공식 CFP와 시간대 재확인 / Official call</li></ol><p>예상 마감은 확정이 아닙니다. / Estimated deadlines are not confirmed; verify the official call and timezone before submitting.</p><p>데이터 / Data: <a href="data/conferences.json">conferences.json</a> · <a href="data/journals.json">journals.json</a> · <a href="data/paper_stats.json">paper_stats.json</a>.</p></section>
     <section id="search-view" hidden aria-live="polite">
       <h2 class="list-heading" id="search-heading" data-i18n="search.heading">학회 검색 결과</h2>
       <div id="search-results" class="conference-results"></div>
