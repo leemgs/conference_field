@@ -24,6 +24,13 @@
 .visual-roadmap ul{list-style:none;padding:0;margin:0}
 .visual-roadmap ul li{border:0;padding:.25rem 0}
 </style>
+<style id="editorial-phase2">
+ .deadline-reading{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow);padding:clamp(14px,2.6vw,24px)}
+.deadline-reading .guide-kicker{color:var(--accent);font-weight:750;letter-spacing:.12em;font-size:.72rem;margin:0 0 6px}.deadline-decision{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.decision-card{border:1px solid var(--border);border-top:4px solid var(--text-muted);padding:.9rem;border-radius:10px;min-width:0;background:var(--bg)}.decision-confirmed{border-top-color:var(--tier-top)}.decision-estimated{border-top-color:#b87518}.decision-label{font-size:.73rem;font-weight:800;letter-spacing:.06em;display:block}.decision-card h3,.deadline-view-map h3{font-size:1rem;margin:.45rem 0 .25rem}.decision-card p{margin:.35rem 0 0;color:var(--text-muted)}
+.deadline-view-map{margin-top:1.05rem;padding-top:.6rem;border-top:1px solid var(--border)}.deadline-view-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem}.deadline-view-row span{border:1px solid var(--border);padding:.65rem;border-radius:8px;min-width:0;background:var(--bg);overflow-wrap:anywhere}.deadline-view-row b,.deadline-view-row small{display:block}.deadline-view-row small{font-size:.76rem;color:var(--text-muted);margin-top:4px;line-height:1.45}.deadline-cite{border-top:1px solid var(--border);padding-top:.75rem}
+@media(max-width:760px){.deadline-view-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}.deadline-decision{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -80,7 +87,38 @@
       </div>
     </section>
 
-    <section class="visual-roadmap" aria-label="학회 투고 계획 / Submission planning"><h2>학회 투고 계획 / Submission planning</h2><ol><li><span class="step-num">01</span><strong>분야 탐색 / Discover</strong>분야·학회명 검색 / Field and search</li><li><span class="step-num">02</span><strong>일자 판단 / Check</strong>확정·예상·미확인 구분 / Status</li><li><span class="step-num">03</span><strong>비교 / Compare</strong>달력·등급·저널·통계 / Views</li><li><span class="step-num">04</span><strong>검증 / Verify</strong>주최측 공식 CFP와 시간대 재확인 / Official call</li></ol><p>예상 마감은 확정이 아닙니다. / Estimated deadlines are not confirmed; verify the official call and timezone before submitting.</p><p>데이터 / Data: <a href="data/conferences.json">conferences.json</a> · <a href="data/journals.json">journals.json</a> · <a href="data/paper_stats.json">paper_stats.json</a>.</p></section>
+    <section class="visual-roadmap deadline-reading" aria-labelledby="deadline-reading-title">
+      <p class="guide-kicker">RESEARCH PLANNING · 연구 계획</p>
+      <h2 id="deadline-reading-title">일정의 확실성을 먼저 판단하세요 / Start with certainty</h2>
+      <div class="deadline-decision">
+        <div class="decision-card decision-confirmed">
+          <span class="decision-label">✓ 확정 / CONFIRMED</span>
+          <h3>공식 일자 대조 / Check official date</h3>
+          <p>학회별 CFP의 마감 시간·시간대·트랙을 확인합니다. / Verify the specific track and time zone in the official call.</p>
+        </div>
+        <div class="decision-card decision-estimated">
+          <span class="decision-label">◷ 예상 / ESTIMATED</span>
+          <h3>준비용 계획 / Planning only</h3>
+          <p>직전 패턴을 바탕으로 한 추정일입니다. 확정 마감으로 간주하지 마세요. / A prior-pattern estimate, not a commitment.</p>
+        </div>
+        <div class="decision-card decision-unknown">
+          <span class="decision-label">? 미확인 / UNCONFIRMED</span>
+          <h3>주최측 공지 확인 / Await evidence</h3>
+          <p>데이터가 없거나 불확실하면 공식 공지를 먼저 확인합니다. / Check the official announcement before relying on a date.</p>
+        </div>
+      </div>
+      <div class="deadline-view-map">
+        <h3>어떤 화면을 볼까요? / Pick a view</h3>
+        <div class="deadline-view-row">
+          <span><b>Calendar</b><small>마감일·다가오는 일정 / Dates</small></span>
+          <span><b>Conference</b><small>학회·등급 비교 / Venues</small></span>
+          <span><b>Journal</b><small>저널 등급·분야 / Journals</small></span>
+          <span><b>Dashboard</b><small>월별·분야별 분포 / Patterns</small></span>
+          <span><b>AI Expert</b><small>대상 학회 목록 / Eligible venues</small></span>
+        </div>
+      </div>
+      <p class="deadline-cite"><strong>데이터 / Sources:</strong> <a href="data/conferences.json">학회 일정 / conferences.json</a> · <a href="data/journals.json">저널 / journals.json</a> · <a href="data/paper_stats.json">논문 수 / paper_stats.json</a>. 투고 전 공식 CFP를 재확인하세요. / Confirm the official call before submission.</p>
+    </section>
     <section id="search-view" hidden aria-live="polite">
       <h2 class="list-heading" id="search-heading" data-i18n="search.heading">학회 검색 결과</h2>
       <div id="search-results" class="conference-results"></div>
